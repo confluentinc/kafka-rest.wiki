@@ -48,9 +48,9 @@ Response:
     ]
 
 # TODO:
-The following API endpoints still need to be spec'd and must be included in this new API. Note that several API endpoints (eg, committed) are not included and can come in later releases.
+The following API endpoints still need to be spec'd and must be included in this new API. Note that several API endpoints (eg, committed) are not included and can come in later releases. Ordered roughly by importance/likelihood of implementation:
 
- * assign
  * close (DELETE)
  * commit (sync/async/with or without a specified offset)
  * seek (general, toBeginning, toEnd)
+ * assign
