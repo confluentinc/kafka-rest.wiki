@@ -5,3 +5,4 @@ You can find the current official docs [here](http://confluent.io/docs/current/k
 ### Projects
 
 * [Admin APIs](Project---Admin-APIs)
+* [New Consumer REST API](https://github.com/confluentinc/kafka-rest/wiki/New-Consumer-API-Design)
