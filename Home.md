@@ -1,6 +1,6 @@
 # kafka-rest
 
-You can find the current official docs [here](http://confluent.io/docs/current/kafka-rest/docs/index.html).
+You can find the current official docs [here](http://docs.confluent.io/current/kafka-rest/docs/index.html).
 
 ### Projects
 
