@@ -58,45 +58,68 @@ Response:
     ]
 
 ## Partition assignment
+
 **POST /consumers/(string: group_name)/instances/(string: instance_id)/assignment**
+
 Request
+
   [ {"topic": "foo", "partition": 0}, {"topic": "bar", "partition": 1} ]
 
 
 **GET /consumers/(string: group_name)/instances/(string: instance_id)/assignment**
+
 Response
+
   [ {"topic": "foo", "partition": 0}, {"topic": "bar", "partition": 1} ]
 
-# Seek to positions
+## Seek to positions
 **POST /consumers/(string: group_name)/instances/(string: instance_id)/positions**
+
 Seek to an offset
+
 Request 
+
   {"topic": "foo",  "partition": 0, "offset": 12}
 
 **POST /consumers/(string: group_name)/instances/(string: instance_id)/positions/beginning**
+
 Seek to the beginning
+
 Request
+
   [{"topic": "foo",  "partition": 0}, {"topic": "bar",  "partition": 2}]
 
 **POST /consumers/(string: group_name)/instances/(string: instance_id)/positions/end**
+
 Seek to the end
+
 Request
+
   [{"topic": "foo",  "partition": 0}, {"topic": "bar",  "partition": 2}]
 
 # Committing offsets
 **POST /consumers/(string: group_name)/instances/(string: instance_id)/offsets**
+
 Optional query parameter: async -- if present, commit asynchrously.
+
 Commit offsets returned on the last .../records call for all the subscribed list of topics and partitions.
 
 **POST /consumers/(string: group_name)/instances/(string: instance_id)/offsets**
+
 Optional query parameter: async -- if present, commit asynchrously.
+
 Commit specific offsets
+
 Request
+
   [{"topic": "foo",  "partition": 0, "offset": 12}, {"topic": "bar",  "partition": 1, "offset": 101}]
 
 **GET /consumers/(string: group_name)/instances/(string: instance_id)/offsets**
+
 Get the last committed offset for the given partition (whether the commit happened by this process or another).
+
 Request
+
   [{"topic": "foo",  "partition": 0}, {"topic": "bar",  "partition": 2}]
 
 # TODO:
