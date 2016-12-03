@@ -21,13 +21,23 @@ Response:
  * instance_id
  * base_uri – the REST proxy instance with the KafkaConsumer instance, where all subsequent poll and commit calls should be made
 
+## Closing a consumer
+
+**DELETE /consumers/(string: group_name)/instances/(string: instance_id)**
+
 ## Subscribing
 
-**POST /consumers/(string: group_name)/instances/(string: instance_id)/subscribe**
+**POST /consumers/(string: group_name)/instances/(string: instance_id)/subscription**
 
 The request JSON object will contain the following configuration keys:
  * topics – a list of topics, or:
  * topic_pattern – a REGEX pattern
+
+## Get current subscription
+**GET /consumers/(string: group_name)/instances/(string: instance_id)/subscription**
+
+## Unsubscribing
+**DELETE /consumers/(string: group_name)/instances/(string: instance_id)/subscription**
 
 ## Consuming
 
@@ -46,6 +56,48 @@ Response:
         "offset": 100
       }
     ]
+
+## Partition assignment
+**POST /consumers/(string: group_name)/instances/(string: instance_id)/assignment**
+Request
+  [ {"topic": "foo", "partition": 0}, {"topic": "bar", "partition": 1} ]
+
+
+**GET /consumers/(string: group_name)/instances/(string: instance_id)/assignment**
+Response
+  [ {"topic": "foo", "partition": 0}, {"topic": "bar", "partition": 1} ]
+
+# Seek to positions
+**POST /consumers/(string: group_name)/instances/(string: instance_id)/positions**
+Seek to an offset
+Request 
+  {"topic": "foo",  "partition": 0, "offset": 12}
+
+**POST /consumers/(string: group_name)/instances/(string: instance_id)/positions/beginning**
+Seek to the beginning
+Request
+  [{"topic": "foo",  "partition": 0}, {"topic": "bar",  "partition": 2}]
+
+**POST /consumers/(string: group_name)/instances/(string: instance_id)/positions/end**
+Seek to the end
+Request
+  [{"topic": "foo",  "partition": 0}, {"topic": "bar",  "partition": 2}]
+
+# Committing offsets
+**POST /consumers/(string: group_name)/instances/(string: instance_id)/offsets**
+Optional query parameter: async -- if present, commit asynchrously.
+Commit offsets returned on the last .../records call for all the subscribed list of topics and partitions.
+
+**POST /consumers/(string: group_name)/instances/(string: instance_id)/offsets**
+Optional query parameter: async -- if present, commit asynchrously.
+Commit specific offsets
+Request
+  [{"topic": "foo",  "partition": 0, "offset": 12}, {"topic": "bar",  "partition": 1, "offset": 101}]
+
+**GET /consumers/(string: group_name)/instances/(string: instance_id)/offsets**
+Get the last committed offset for the given partition (whether the commit happened by this process or another).
+Request
+  [{"topic": "foo",  "partition": 0}, {"topic": "bar",  "partition": 2}]
 
 # TODO:
 The following API endpoints still need to be spec'd and must be included in this new API. Note that several API endpoints (eg, committed) are not included and can come in later releases. Ordered roughly by importance/likelihood of implementation:
