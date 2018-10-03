@@ -8,6 +8,9 @@ The error looks something like this:
 
 During development of new versions of the REST Proxy we sometimes use a SNAPSHOT versions of dependencies in order to build and test against new features. If you want to build a development version, you may need to build and install these dependencies to your local Maven repository in order to build the connector:
 
-* Kafka - clone https://github.com/apache/kafka/ and build with `./gradlew installAll`
-* rest-utils - clone https://github.com/confluentinc/rest-utils and build with `mvn clean install`
-* schema-registry - clone https://github.com/confluentinc/schema-registry and build with `mvn clean install`
+|Project|Clone|Build with|
+|-|-|-|
+|Kafka|https://github.com/apache/kafka/|`./gradlew installAll`
+|Confluent Common library|https://github.com/confluentinc/common|`mvn clean install`
+|Confluent Rest-Utils|https://github.com/confluentinc/rest-utils|`mvn clean install`
+|Avro Converter|https://github.com/confluentinc/schema-registry|`mvn clean install`
