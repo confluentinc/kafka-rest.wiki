@@ -10,7 +10,7 @@ During development of new versions of the REST Proxy we sometimes use a SNAPSHOT
 
 |Project|Clone|Build with|
 |-|-|-|
-|Kafka|https://github.com/apache/kafka/|`./gradlew installAll`
+|Kafka|https://github.com/confluentinc/kafka/|`./gradlew installAll`
 |Confluent Common library|https://github.com/confluentinc/common|`mvn clean install`
 |Confluent Rest-Utils|https://github.com/confluentinc/rest-utils|`mvn clean install`
 |Avro Converter|https://github.com/confluentinc/schema-registry|`mvn clean install`
